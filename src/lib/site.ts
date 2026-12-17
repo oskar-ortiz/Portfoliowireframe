@@ -3,6 +3,6 @@ export const siteUrl =
   "https://oskar-ortiz.vercel.app";
 
 export const siteName = "Oskar Ortiz";
-export const siteTitle = "Oskar Ortiz — Backend Engineer | Java, Spring Boot, AWS";
+export const siteTitle = "Oskar Ortiz | AI Engineer & Software Engineer";
 export const siteDescription =
-  "Backend engineer focused on data-heavy systems on AWS. Java, Spring Boot, FastAPI, PostgreSQL, pgvector and Docker.";
+  "Portafolio de Oskar Ortiz. Inteligencia artificial aplicada, sistemas RAG, evaluación de recuperación y desarrollo de software con Python, FastAPI y AWS.";
