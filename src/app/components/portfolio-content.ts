@@ -29,6 +29,11 @@ export const navigationIds = [
 ] as const;
 
 export const certifications = [
+  { title: { es: "AWS MLOps Demonstrated", en: "AWS MLOps Demonstrated" }, issuer: { es: "AWS Microcredential · Amazon Web Services Training and Certification", en: "AWS Microcredential · Amazon Web Services Training and Certification" }, detail: { es: "Emitida el 16 de diciembre de 2026 · Vence el 16 de diciembre de 2027", en: "Issued December 16, 2026 · Expires December 16, 2027" }, file: "https://www.credly.com/badges/9ba6def4-807b-474a-a4c0-8dd56b84eb30/public_url" },
+  { title: { es: "AWS Databases for Agentic AI Demonstrated", en: "AWS Databases for Agentic AI Demonstrated" }, issuer: { es: "AWS Microcredential · Amazon Web Services Training and Certification", en: "AWS Microcredential · Amazon Web Services Training and Certification" }, detail: { es: "Emitida el 15 de diciembre de 2026 · Vence el 15 de diciembre de 2027", en: "Issued December 15, 2026 · Expires December 15, 2027" }, file: "https://www.credly.com/badges/8d0389d9-3b58-40c6-92ef-7725bd8b8b97/public_url" },
+  { title: { es: "AWS Securing Agent Identities Demonstrated", en: "AWS Securing Agent Identities Demonstrated" }, issuer: { es: "AWS Microcredential · Amazon Web Services Training and Certification", en: "AWS Microcredential · Amazon Web Services Training and Certification" }, detail: { es: "Emitida el 15 de diciembre de 2026 · Vence el 15 de diciembre de 2027", en: "Issued December 15, 2026 · Expires December 15, 2027" }, file: "https://www.credly.com/badges/4545b819-0d49-4034-94c7-256e66adff31/public_url" },
+  { title: { es: "Develop GenAI Apps with Gemini and Streamlit Skill Badge", en: "Develop GenAI Apps with Gemini and Streamlit Skill Badge" }, issuer: { es: "Google Cloud", en: "Google Cloud" }, detail: { es: "Emitida el 15 de diciembre de 2026", en: "Issued December 15, 2026" }, file: "https://www.credly.com/badges/31e2f8c2-d746-4902-a9cd-d8e1d2b382d4/public_url" },
+  { title: { es: "Build a Smart Cloud Application with Vibe Coding and MCP", en: "Build a Smart Cloud Application with Vibe Coding and MCP" }, issuer: { es: "Google Cloud", en: "Google Cloud" }, detail: { es: "Emitida el 15 de diciembre de 2026", en: "Issued December 15, 2026" }, file: "https://www.credly.com/badges/74fd4621-0e87-4a9a-b5bc-526a69506923/public_url" },
   {
     title: { es: "Bootcamp Análisis de Datos Nivel Avanzado", en: "Advanced Data Analysis Bootcamp" },
     issuer: { es: "UTP-AZ · Ministerio TIC", en: "UTP-AZ · Ministry of ICT" },
@@ -51,6 +56,25 @@ export const certifications = [
 
 export const projects = [
   {
+    title: { es: "CuyiElite | IA aplicada a la producción de cuyes", en: "CuyiElite | Applied AI for Guinea Pig Production" },
+    description: { es: "Plataforma de apoyo a decisiones con registro sin conexión, sincronización, clasificación Random Forest y consulta documental RAG con citas sobre manuales técnicos.", en: "Decision-support platform combining offline records, synchronization, a Random Forest classifier and cited RAG queries over technical manuals." },
+    image: "/images/projects/cuyielite-system.svg",
+    githubUrl: "",
+    demoUrl: "/demo#cuyielite",
+    demoLabel: { es: "Probar demo de muestra", en: "Try sample demo" },
+    tech: ["Python", "FastAPI", "PostgreSQL", "pgvector", "SQLite", "RAG", "Ionic", "React"],
+    evidence: { es: "Evaluación de recuperación sobre 17 preguntas válidas: hit@1 82,35 %, hit@3 88,24 %, hit@5 94,12 % y MRR 0,8578. En sondas fuera del corpus el sistema se abstuvo en 7 de 10 casos. Los resultados describen recuperación documental sobre un manual y una muestra acotada.", en: "Retrieval evaluation on 17 valid questions: hit@1 82.35%, hit@3 88.24%, hit@5 94.12%, and MRR 0.8578. In out-of-corpus probes, the system abstained in 7 of 10 cases. These results describe document retrieval over one manual and a limited sample." },
+  },
+  {
+    title: { es: "Rappi-Stream | Plataforma logística basada en eventos", en: "Rappi-Stream | Event-Driven Logistics Platform" },
+    description: { es: "Proyecto en desarrollo. Implementé la integración Kafka → agregador en memoria → dashboard WebSocket. El README indica que otros servicios del flujo siguen como esqueletos.", en: "In development. Implemented the Kafka → in-memory aggregator → WebSocket dashboard integration. The README notes that other flow services remain skeletons." },
+    image: "/images/projects/rappi-stream.svg",
+    githubUrl: "https://github.com/oskar-ortiz/Rappi-Stream",
+    demoUrl: "/demo#rappi-stream",
+    demoLabel: { es: "Explorar demo interactiva", en: "Explore interactive demo" },
+    tech: ["Java 17", "Spring Boot", "Apache Kafka", "WebSockets", "Docker Compose"],
+  },
+  {
     title: {
       es: "EcoAir Backend — Infraestructura Dockerizada y Microservicios",
       en: "EcoAir Backend — Dockerized Infrastructure & Microservices",
@@ -61,19 +85,19 @@ export const projects = [
     },
     image: "/images/projects/ecoair-backend.png",
     githubUrl: "https://github.com/oskar-ortiz/ecoair-docker-backend",
-    demoUrl: "https://github.com/oskar-ortiz/ecoair-docker-backend",
+    demoUrl: "",
     tech: ["Java 17", "Spring Boot", "Docker", "Docker Compose", "Nginx", "PostgreSQL"],
   },
   {
-    title: { es: "Arquitectura de Soluciones Cloud en AWS", en: "AWS Cloud Solution Architecture" },
+    title: { es: "Sistema de matrícula universitaria distribuido en AWS", en: "Distributed University Enrollment System on AWS" },
     description: {
-      es: "Plataforma web de alta disponibilidad diseñada y desplegada en AWS con VPC multi-AZ, subredes públicas y privadas, EC2 detrás de Application Load Balancer con Auto Scaling, RDS MySQL con réplica de lectura, correo asíncrono con Lambda, SES y SQS, y monitoreo con CloudWatch.",
-      en: "Highly available web platform designed and deployed on AWS with a multi-AZ VPC, public and private subnets, EC2 behind an Application Load Balancer with Auto Scaling, RDS MySQL with a read replica, asynchronous email with Lambda, SES and SQS, and CloudWatch monitoring.",
+      es: "Diseñé e implementé con Terraform una arquitectura de matrícula en AWS con VPC segmentada, EC2 detrás de un Application Load Balancer y Auto Scaling, RDS MySQL Multi-AZ, Lambda, SES y monitoreo CloudWatch.",
+      en: "Designed and implemented a Terraform-based AWS enrollment architecture with segmented VPC, EC2 behind an Application Load Balancer and Auto Scaling, RDS MySQL Multi-AZ, Lambda, SES and CloudWatch monitoring.",
     },
     image: "/images/projects/aws-proyecto.jpg",
     githubUrl: "https://github.com/oskar-ortiz/aws_proyecto",
-    demoUrl: "https://github.com/oskar-ortiz/aws_proyecto",
-    tech: ["Python", "Next.js", "React", "AWS", "PowerShell", "AWS CLI", "Nginx"],
+    demoUrl: "",
+    tech: ["Terraform", "AWS", "VPC", "EC2", "ALB", "Auto Scaling", "RDS MySQL", "Lambda", "SES", "CloudWatch"],
   },
   {
     title: { es: "Hotel Spring Boot V1", en: "Hotel Spring Boot V1" },
@@ -83,7 +107,7 @@ export const projects = [
     },
     image: "/images/projects/hotel-springboot.jpg",
     githubUrl: "https://github.com/oskar-ortiz/HotelSpringBoot_V1",
-    demoUrl: "https://github.com/oskar-ortiz/HotelSpringBoot_V1",
+    demoUrl: "",
     tech: ["Java", "Spring Boot", "REST API"],
   },
   {
@@ -94,7 +118,7 @@ export const projects = [
     },
     image: "/images/projects/lab-etl-scrapy.jpg",
     githubUrl: "https://github.com/oskar-ortiz/Laboratorio_ETL_SCRAPY",
-    demoUrl: "https://github.com/oskar-ortiz/Laboratorio_ETL_SCRAPY",
+    demoUrl: "",
     tech: ["Python", "Scrapy", "ETL"],
   },
   {
@@ -105,7 +129,7 @@ export const projects = [
     },
     image: "/images/projects/lab-spark.jpg",
     githubUrl: "https://github.com/oskar-ortiz/Laboratorio_Spark",
-    demoUrl: "https://github.com/oskar-ortiz/Laboratorio_Spark",
+    demoUrl: "",
     tech: ["Python", "Apache Spark", "Data"],
   },
   {
@@ -116,7 +140,7 @@ export const projects = [
     },
     image: "/images/projects/senda-cafe.jpg",
     githubUrl: "https://github.com/DieryValencia/Senda-Caf--de-Nari-o.git",
-    demoUrl: "https://github.com/DieryValencia/Senda-Caf--de-Nari-o.git",
+    demoUrl: "",
     tech: ["TypeScript", "Web", "Team Project"],
   },
 ] as const;
@@ -167,13 +191,15 @@ export const copy = {
     skipToContent: "Saltar al contenido principal",
     hero: {
       status: "Disponible para trabajar",
-      role: "Backend · Cloud AWS · Applied AI",
+      role: "AI Engineer · RAG · evaluación de IA · Python · FastAPI · AWS",
       location: "Pasto, Nariño, Colombia",
       intro:
-        "Backend engineer focused on data-heavy systems on AWS. Construyo APIs y servicios con Java, Spring Boot, Python y FastAPI, con PostgreSQL, pgvector y Docker.",
+        "Construyo aplicaciones de IA que conectan modelos de lenguaje con datos y documentación técnica. En CuyiElite trabajé en una plataforma para productores de cuy junto con profesionales del Centro Agropecuario Lope del SENA, combinando APIs FastAPI, sincronización sin conexión, clasificación Random Forest y consulta documental RAG con referencias.",
       primaryAction: "Descargar CV",
       primaryActionLabel: "Descargar hoja de vida de Oskar Ortiz",
       primaryActionPending: "CV disponible por solicitud al correo",
+      cvEnglish: "CV en inglés",
+      cvSpanish: "CV en español",
       projectsAction: "Ver proyectos",
       contactAction: "Contacto",
     },
@@ -188,16 +214,16 @@ export const copy = {
     },
     about: {
       lead:
-        "Ingeniero de software enfocado en desarrollo backend y arquitectura cloud en AWS. Construyo APIs y servicios con alta carga de datos con Java/Spring Boot y Python/FastAPI, sobre PostgreSQL y contenerizados con Docker.",
+        "AI Engineer y Software Engineer. Construyo aplicaciones con modelos de lenguaje, recuperación RAG y evaluación de respuestas, usando Python, FastAPI, PostgreSQL con pgvector y AWS.",
       body:
-        "En infraestructura diseño VPCs con subredes públicas y privadas, cómputo autoescalable, bases gestionadas con réplica de lectura y pipelines serverless con Lambda, SQS y SES, con observabilidad en CloudWatch. Mi trabajo más reciente es la arquitectura y el backend de CuyiElite, una plataforma desarrollada con el Centro Agropecuario Lope del SENA, que combina sincronización offline-first, PostgreSQL con pgvector, un clasificador Random Forest y un motor RAG con LLM. También construyo pipelines de datos con Python, Pandas y PySpark.",
+        "En CuyiElite trabajé con profesionales del Centro Agropecuario Lope del SENA en una plataforma de apoyo a decisiones para productores de cuy. Implementé recuperación documental con citas sobre manuales técnicos, almacenamiento offline-first con sincronización y un clasificador Random Forest. La evaluación documentada de recuperación usó 17 preguntas válidas: hit@1 82,35 %, hit@3 88,24 %, hit@5 94,12 % y MRR 0,8578. También se probó la abstención ante preguntas fuera del corpus; la muestra fue acotada y no representa una evaluación de producción. Mi base de ingeniería incluye APIs con Java/Spring Boot y Python/FastAPI, sistemas de datos y arquitecturas en AWS.",
     },
     certifications: { view: "Ver certificado" },
     projectActions: {
       github: "GitHub",
       demo: "Demo",
       githubLabel: "Abrir repositorio de GitHub de",
-      demoLabel: "Abrir demo en vivo de",
+      demoLabel: "Abrir demo interactiva de",
     },
     contact: {
       name: "Nombre",
@@ -244,13 +270,15 @@ export const copy = {
     skipToContent: "Skip to main content",
     hero: {
       status: "Available for work",
-      role: "Backend · Cloud AWS · Applied AI",
+      role: "AI Engineer · RAG · AI Evaluation · Python · FastAPI · AWS",
       location: "Pasto, Narino, Colombia",
       intro:
-        "Backend engineer focused on data-heavy systems on AWS. I build APIs and services with Java, Spring Boot, Python, and FastAPI, using PostgreSQL, pgvector, and Docker.",
+        "I build AI applications that connect language models with data and technical documentation. For CuyiElite, I worked on a platform for guinea pig producers with professionals from SENA's Centro Agropecuario Lope, combining FastAPI services, offline synchronization, Random Forest classification and cited document retrieval.",
       primaryAction: "Download CV",
       primaryActionLabel: "Download Oskar Ortiz CV",
       primaryActionPending: "CV available by email request",
+      cvEnglish: "English CV",
+      cvSpanish: "Spanish CV",
       projectsAction: "View Projects",
       contactAction: "Contact",
     },
@@ -265,16 +293,16 @@ export const copy = {
     },
     about: {
       lead:
-        "Software engineer focused on backend development and cloud architecture on AWS. I build data-intensive APIs and services with Java/Spring Boot and Python/FastAPI, backed by PostgreSQL and containerized with Docker.",
+        "AI Engineer and Software Engineer. I build applications with language models, RAG retrieval, and response evaluation using Python, FastAPI, PostgreSQL with pgvector, and AWS.",
       body:
-        "I design VPCs with public and private subnets, autoscaling compute, managed databases with read replicas, and serverless pipelines using Lambda, SQS, and SES, with observability through CloudWatch. My most recent work is the architecture and backend of CuyiElite, a platform developed with Centro Agropecuario Lope del SENA that combines offline-first synchronization, PostgreSQL with pgvector, a Random Forest classifier, and an LLM-powered RAG engine. I also build data pipelines with Python, Pandas, and PySpark.",
+        "For CuyiElite, I worked with professionals from SENA's Centro Agropecuario Lope on a decision-support platform for guinea pig producers. I implemented cited document retrieval over technical manuals, offline-first storage with synchronization, and a Random Forest classifier. The documented retrieval evaluation used 17 valid questions: hit@1 82.35%, hit@3 88.24%, hit@5 94.12%, and MRR 0.8578. Abstention was also probed with out-of-corpus questions; the sample was limited and is not a production evaluation. My software engineering foundation includes Java/Spring Boot and Python/FastAPI APIs, data systems, and AWS architectures.",
     },
     certifications: { view: "View certificate" },
     projectActions: {
       github: "GitHub",
       demo: "Demo",
       githubLabel: "Open GitHub repository for",
-      demoLabel: "Open live demo for",
+      demoLabel: "Open interactive demo for",
     },
     contact: {
       name: "Name",

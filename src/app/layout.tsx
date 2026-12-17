@@ -34,7 +34,7 @@ export const metadata: Metadata = {
         url: "/og-banner.png",
         width: 1200,
         height: 627,
-        alt: "Oskar Ortiz — Backend Engineer | Java, Spring Boot, AWS",
+        alt: "Oskar Ortiz — AI Engineer, RAG, evaluación de IA, Python y AWS",
       },
     ],
   },
@@ -58,7 +58,7 @@ export default function RootLayout({ children }: RootLayoutProps) {
     "@context": "https://schema.org",
     "@type": "Person",
     name: siteName,
-    jobTitle: "Backend Engineer · Cloud AWS · Applied AI",
+    jobTitle: "AI Engineer · Software Engineer",
     url: siteUrl,
     sameAs: [
       "https://github.com/oskar-ortiz",

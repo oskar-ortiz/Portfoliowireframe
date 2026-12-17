@@ -39,12 +39,26 @@ import {
 import { SiNextdotjs } from "react-icons/si";
 
 const technologies = [
-  "Java", "Spring Boot", "Python", "FastAPI", "Amazon Web Services (AWS)", "Docker", "PostgreSQL", "REST APIs", "Microservices", "MySQL", "Git", "Linux", "ETL", "Apache Spark", "Pandas", "Power BI", "CI/CD", "GitHub Actions", "NGINX", "Amazon EC2", "AWS Lambda", "Amazon RDS", "Amazon VPC", "Amazon CloudWatch", "React", "Next.js", "Ionic", "JPA/Hibernate", "Maven", "SQL",
+  "RAG", "LLMs", "pgvector", "Random Forest", "Prompt Engineering", "Ollama", "Java", "Spring Boot", "Python", "FastAPI", "Amazon Web Services (AWS)", "Docker", "PostgreSQL", "REST APIs", "Microservices", "MySQL", "Git", "Linux", "ETL", "Apache Spark", "Pandas", "Power BI", "CI/CD", "GitHub Actions", "NGINX", "Amazon EC2", "AWS Lambda", "Amazon RDS", "Amazon VPC", "Amazon CloudWatch", "React", "Next.js", "Ionic", "JPA/Hibernate", "Maven", "SQL",
 ].map((name, index) => ({
   name,
-  icon: [FaJava, Award, FaPython, Sparkles, FaAws, Award, Award, Award, Award, Award, FaGitAlt, Award, Award, Award, Award, Award, Award, Award, Award, FaAws, FaAws, FaAws, FaAws, FaAws, FaReact, SiNextdotjs, FaReact, Award, Award, Award][index],
+  icon:
+    name === "Java" ? FaJava
+      : name === "Python" ? FaPython
+        : name === "Amazon Web Services (AWS)" ? FaAws
+          : name === "Git" ? FaGitAlt
+            : name === "React" || name === "Ionic" ? FaReact
+              : name === "Next.js" ? SiNextdotjs
+                : index < 6 ? Sparkles : Award,
   toneClass: "skill-tone-default",
 }));
+
+const skillGroups = [
+  { key: "ai", title: { es: "IA aplicada", en: "Applied AI" }, names: ["RAG", "LLMs", "pgvector", "Random Forest", "Prompt Engineering", "Ollama"] },
+  { key: "backend", title: { es: "Backend y full stack", en: "Backend & full stack" }, names: ["Java", "Spring Boot", "Python", "FastAPI", "REST APIs", "Microservices", "React", "Next.js", "Ionic", "JPA/Hibernate", "Maven"] },
+  { key: "cloud", title: { es: "Cloud y DevOps", en: "Cloud & DevOps" }, names: ["Amazon Web Services (AWS)", "Docker", "CI/CD", "GitHub Actions", "NGINX", "Amazon EC2", "AWS Lambda", "Amazon RDS", "Amazon VPC", "Amazon CloudWatch"] },
+  { key: "data", title: { es: "Datos y herramientas", en: "Data & tooling" }, names: ["PostgreSQL", "MySQL", "ETL", "Apache Spark", "Pandas", "Power BI", "Git", "Linux", "SQL"] },
+];
 
 export function Portfolio() {
   const [locale, setLocale] = useState<Locale>("es");
@@ -201,7 +215,7 @@ export function Portfolio() {
 
                   <h1 id="hero-title" className="hero-title">
                     <span className="hero-title-first">Oskar Julian</span>
-                    <span className="hero-title-last">Ortiz Ortiz</span>
+                    <span className="hero-title-last">Ortiz</span>
                   </h1>
 
                   <p className="hero-role">{currentCopy.hero.role}</p>
@@ -214,26 +228,26 @@ export function Portfolio() {
                   <p className="hero-copy hero-copy-lead">{currentCopy.hero.intro}</p>
 
                   <div className="hero-actions">
-                    <div className="hero-cv-actions" aria-label="Download CV">
+                    <div className="hero-cv-actions" aria-label={currentCopy.hero.primaryActionLabel}>
                       <a
                         href="/Oskar_Ortiz_CV_EN.pdf"
                         download
                         className="hero-primary-action group"
-                        aria-label="Download CV (EN)"
-                        title="Download CV (EN)"
+                        aria-label={currentCopy.hero.cvEnglish}
+                        title={currentCopy.hero.cvEnglish}
                       >
                         <Download className="hero-action-icon" aria-hidden="true" />
-                        Download CV (EN)
+                        {currentCopy.hero.cvEnglish}
                       </a>
                       <a
                         href="/Oskar_Ortiz_CV_ES.pdf"
                         download
                         className="hero-primary-action group"
-                        aria-label="Descargar CV (ES)"
-                        title="Descargar CV (ES)"
+                        aria-label={currentCopy.hero.cvSpanish}
+                        title={currentCopy.hero.cvSpanish}
                       >
                         <Download className="hero-action-icon" aria-hidden="true" />
-                        Descargar CV (ES)
+                        {currentCopy.hero.cvSpanish}
                       </a>
                     </div>
                     <a href="#projects" className="hero-secondary-action">
@@ -303,8 +317,11 @@ export function Portfolio() {
                 <div className="section-divider"></div>
               </div>
 
-              <div className="skills-grid">
-                {technologies.map((tech) => {
+              <div className="skill-groups">
+                {skillGroups.map((group) => <section key={group.key} className="skill-group" aria-labelledby={`skill-group-${group.key}`}>
+                  <h3 id={`skill-group-${group.key}`} className="skill-group-title">{group.title[locale]}</h3>
+                  <div className="skills-grid">
+                {technologies.filter((tech) => group.names.includes(tech.name)).map((tech) => {
                   const IconComponent = tech.icon;
 
                   return (
@@ -318,6 +335,8 @@ export function Portfolio() {
                     </div>
                   );
                 })}
+                  </div>
+                </section>)}
               </div>
             </div>
           </section>
@@ -350,6 +369,7 @@ export function Portfolio() {
                     <div className="project-panel">
                       <h3 className="project-title">{project.title[locale]}</h3>
                       <p className="project-copy">{project.description[locale]}</p>
+                      {"evidence" in project && <p className="project-evidence">{project.evidence[locale]}</p>}
 
                       <div className="project-chips">
                         {project.tech.map((tech) => (
@@ -360,18 +380,18 @@ export function Portfolio() {
                       </div>
 
                       <div className="project-actions">
-                        <a
+                        {project.githubUrl && <a
                           href={project.githubUrl}
-                          target="_blank"
-                          rel="noopener noreferrer"
+                          target={project.demoUrl.startsWith("http") ? "_blank" : undefined}
+                          rel={project.demoUrl.startsWith("http") ? "noopener noreferrer" : undefined}
                           className="action-button-secondary project-action"
                           aria-label={`${currentCopy.projectActions.githubLabel} ${project.title[locale]}`}
                           title={`${currentCopy.projectActions.githubLabel} ${project.title[locale]}`}
                         >
                           <Github className="project-action-icon" aria-hidden="true" />
                           {currentCopy.projectActions.github}
-                        </a>
-                        <a
+                        </a>}
+                        {project.demoUrl && <a
                           href={project.demoUrl}
                           target="_blank"
                           rel="noopener noreferrer"
@@ -380,8 +400,8 @@ export function Portfolio() {
                           title={`${currentCopy.projectActions.demoLabel} ${project.title[locale]}`}
                         >
                           <ExternalLink className="project-action-icon" aria-hidden="true" />
-                          {currentCopy.projectActions.demo}
-                        </a>
+                          {"demoLabel" in project ? project.demoLabel[locale] : currentCopy.projectActions.demo}
+                        </a>}
                       </div>
                     </div>
                   </div>
@@ -401,7 +421,10 @@ export function Portfolio() {
               <div className="certifications-grid">
                 {certifications.map((certificate) => (
                   <article key={certificate.file} className="certificate-card">
-                    <div className="certificate-icon" aria-hidden="true"><Award /></div>
+                    <div className="certificate-icon" aria-hidden="true">
+                      {certificate.issuer[locale].includes("AWS") ? <span className="provider-mark provider-mark-aws">aws</span> :
+                        certificate.issuer[locale].includes("Google") ? <span className="provider-mark provider-mark-google">G</span> : <Award />}
+                    </div>
                     <div className="certificate-body">
                       <p className="certificate-issuer">{certificate.issuer[locale]}</p>
                       <h3 className="certificate-title">{certificate.title[locale]}</h3>
