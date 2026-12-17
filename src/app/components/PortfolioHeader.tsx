@@ -1,151 +1,96 @@
 "use client";
-
-import { useEffect, useState } from "react";
-import { Languages, Menu, Moon, Sun, X } from "lucide-react";
+import { useState, useEffect } from "react";
+import { Menu, Sun, Moon, X } from "lucide-react";
 import { useTheme } from "next-themes";
-import { BrandMonogram } from "./BrandMonogram";
-
-type NavigationItem = Readonly<{
-  id: string;
-  label: string;
-}>;
-
-type PortfolioHeaderProps = Readonly<{
-  navigationItems: readonly NavigationItem[];
-  localeToggleLabel: string;
-  menuOpenLabel: string;
-  menuCloseLabel: string;
-  onToggleLocale: () => void;
-  themeLightLabel: string;
-  themeDarkLabel: string;
-}>;
-
+import type { Locale } from "./portfolio-content";
 export function PortfolioHeader({
-  navigationItems,
-  localeToggleLabel,
-  menuOpenLabel,
-  menuCloseLabel,
+  locale,
   onToggleLocale,
-  themeLightLabel,
-  themeDarkLabel,
-}: PortfolioHeaderProps) {
-  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const [mounted, setMounted] = useState(false);
-  const { resolvedTheme, setTheme } = useTheme();
-  const mobileMenuId = "mobile-navigation";
-
+}: {
+  locale: Locale;
+  onToggleLocale: () => void;
+}) {
+  const es = locale === "es",
+    { resolvedTheme, setTheme } = useTheme();
+  const [open, show] = useState(false),
+    [active, select] = useState("home");
+  const links = Object.entries({
+    home: es ? "Inicio" : "Home",
+    about: es ? "Perfil" : "Profile",
+    projects: es ? "Proyectos" : "Projects",
+    skills: es ? "Tecnologías" : "Stack",
+    certifications: es ? "Credenciales" : "Credentials",
+    experience: es ? "Experiencia" : "Experience",
+    contact: es ? "Contacto" : "Contact",
+  });
   useEffect(() => {
-    setMounted(true);
+    const sections = document.querySelectorAll("main > section[id]");
+    function sync() {
+      let id = "home";
+      sections.forEach((s) => {
+        if (s.getBoundingClientRect().top < 150) id = s.id;
+      });
+      select(
+        window.scrollY + innerHeight >=
+          document.documentElement.scrollHeight - 3
+          ? "contact"
+          : id,
+      );
+    }
+    sync();
+    window.addEventListener("scroll", sync, { passive: true });
+    return () => window.removeEventListener("scroll", sync);
   }, []);
-
-  const isDark = mounted && resolvedTheme === "dark";
-  const themeLabel = isDark ? themeLightLabel : themeDarkLabel;
-  const menuLabel = mobileMenuOpen ? menuCloseLabel : menuOpenLabel;
-
   return (
-    <header className="nav-shell">
-      <div className="content-shell">
-        <nav className="nav-row" aria-label="Primary navigation">
-          <div className="brand-stack">
-            <div className="brand-mark">
-              <BrandMonogram className="brand-monogram-icon" />
-            </div>
-            <span className="brand-copy">Oskar Ortiz</span>
-          </div>
-
-          <div className="nav-tools">
-            <div className="desktop-nav">
-              {navigationItems.map((item) => (
-                <a key={item.id} href={`#${item.id}`} className="nav-link">
-                  {item.label}
-                </a>
-              ))}
-            </div>
-
-            <button
-              type="button"
-              aria-label={localeToggleLabel}
-              title={localeToggleLabel}
-              className="theme-toggle"
-              onClick={onToggleLocale}
+    <header
+      className="bar"
+      onKeyDown={(e) => {
+        if (e.key === "Escape") {
+          show(false);
+          document.getElementById("menu")?.focus();
+        }
+      }}
+    >
+      <div className="wrap row">
+        <a className="brand" href="#home" onClick={() => show(false)}>
+          <img src="/icon.svg" width="36" height="36" alt="" />
+          Oskar Ortiz
+        </a>
+        <nav id="sections" data-open={open}>
+          {links.map(([id, label]) => (
+            <a
+              key={id}
+              href={"#" + id}
+              aria-current={active === id ? "location" : undefined}
+              onClick={() => show(false)}
             >
-              <Languages className="theme-toggle-icon" aria-hidden="true" />
-            </button>
-
-            <button
-              type="button"
-              aria-label={themeLabel}
-              title={themeLabel}
-              className="theme-toggle"
-              onClick={() => setTheme(isDark ? "light" : "dark")}
-            >
-              {isDark ? (
-                <Sun className="theme-toggle-icon" aria-hidden="true" />
-              ) : (
-                <Moon className="theme-toggle-icon" aria-hidden="true" />
-              )}
-            </button>
-          </div>
-
-          <div className="mobile-tools">
-            <button
-              type="button"
-              aria-label={localeToggleLabel}
-              title={localeToggleLabel}
-              className="theme-toggle"
-              onClick={onToggleLocale}
-            >
-              <Languages className="theme-toggle-icon" aria-hidden="true" />
-            </button>
-
-            <button
-              type="button"
-              aria-label={themeLabel}
-              title={themeLabel}
-              className="theme-toggle"
-              onClick={() => setTheme(isDark ? "light" : "dark")}
-            >
-              {isDark ? (
-                <Sun className="theme-toggle-icon" aria-hidden="true" />
-              ) : (
-                <Moon className="theme-toggle-icon" aria-hidden="true" />
-              )}
-            </button>
-
-            <button
-              type="button"
-              className="menu-toggle"
-              aria-label={menuLabel}
-              title={menuLabel}
-              aria-expanded={mobileMenuOpen}
-              aria-controls={mobileMenuId}
-              onClick={() => setMobileMenuOpen((open) => !open)}
-            >
-              {mobileMenuOpen ? (
-                <X className="menu-toggle-icon" aria-hidden="true" />
-              ) : (
-                <Menu className="menu-toggle-icon" aria-hidden="true" />
-              )}
-            </button>
-          </div>
+              {label}
+            </a>
+          ))}
         </nav>
-
-        {mobileMenuOpen && (
-          <nav id={mobileMenuId} className="mobile-nav-panel" aria-label="Mobile navigation">
-            <div className="mobile-nav-list">
-              {navigationItems.map((item) => (
-                <a
-                  key={item.id}
-                  href={`#${item.id}`}
-                  className="mobile-nav-link"
-                  onClick={() => setMobileMenuOpen(false)}
-                >
-                  {item.label}
-                </a>
-              ))}
-            </div>
-          </nav>
-        )}
+        <button
+          onClick={onToggleLocale}
+          aria-label={es ? "EN · Cambiar a inglés" : "ES · Switch to Spanish"}
+        >
+          {es ? "EN" : "ES"}
+        </button>
+        <button
+          className="switch"
+          aria-label={es ? "Cambiar tema" : "Toggle theme"}
+          onClick={() => setTheme(resolvedTheme === "dark" ? "light" : "dark")}
+        >
+          <Sun />
+          <Moon />
+        </button>
+        <button
+          id="menu"
+          aria-expanded={open}
+          aria-controls="sections"
+          aria-label={es ? "Menú" : "Menu"}
+          onClick={() => show(!open)}
+        >
+          {open ? <X /> : <Menu />}
+        </button>
       </div>
     </header>
   );

@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Inter, Poppins } from "next/font/google";
+import { Inter, Manrope, IBM_Plex_Mono } from "next/font/google";
 import { Providers } from "./providers";
 import { siteDescription, siteName, siteTitle, siteUrl } from "../lib/site";
 import "../styles/index.css";
@@ -9,9 +9,14 @@ const inter = Inter({
   variable: "--font-ui",
 });
 
-const poppins = Poppins({
+const mono = IBM_Plex_Mono({
+  weight: "500",
   subsets: ["latin"],
-  weight: ["500", "600", "700"],
+  variable: "--font-code",
+});
+const display = Manrope({
+  subsets: ["latin"],
+
   variable: "--font-display",
 });
 
@@ -34,7 +39,7 @@ export const metadata: Metadata = {
         url: "/og-banner.png",
         width: 1200,
         height: 627,
-        alt: "Oskar Ortiz — AI Engineer, RAG, evaluación de IA, Python y AWS",
+        alt: "Oskar Ortiz | AI Engineer, RAG, evaluación de IA, Python y AWS",
       },
     ],
   },
@@ -75,11 +80,20 @@ export default function RootLayout({ children }: RootLayoutProps) {
   return (
     <html lang="es-CO" suppressHydrationWarning>
       <head>
-        <link rel="preconnect" href="https://images.unsplash.com" crossOrigin="" />
+        <link
+          rel="preconnect"
+          href="https://images.unsplash.com"
+          crossOrigin=""
+        />
         <link rel="dns-prefetch" href="https://images.unsplash.com" />
-        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }} />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
+        />
       </head>
-      <body className={`${inter.variable} ${poppins.variable}`}>
+      <body
+        className={`${inter.variable} ${display.variable} ${mono.variable}`}
+      >
         <Providers>{children}</Providers>
       </body>
     </html>
