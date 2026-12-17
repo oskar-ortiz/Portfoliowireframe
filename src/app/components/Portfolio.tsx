@@ -214,7 +214,7 @@ export function Portfolio() {
                   </div>
 
                   <h1 id="hero-title" className="hero-title">
-                    <span className="hero-title-first">Oskar Julian</span>
+                    <span className="hero-title-first">Oskar</span>
                     <span className="hero-title-last">Ortiz</span>
                   </h1>
 

@@ -38,10 +38,15 @@ export default function DemoLab() {
     if (window.location.hash === "#rappi-stream") setDemo("rappi-stream");
   }, []);
 
+  useEffect(() => {
+    document.documentElement.lang = english ? "en-US" : "es-CO";
+  }, [english]);
+
   const text = english
     ? {
         back: "Back to portfolio",
         eyebrow: "Interactive technical demos",
+        title: "Portfolio demo lab",
         note: "These browser-only demos use synthetic sample data. They do not connect to the projects' services or represent production behavior.",
         cuyi: "CuyiElite · document retrieval",
         rappi: "Rappi-Stream · event flow",
@@ -60,6 +65,7 @@ export default function DemoLab() {
     : {
         back: "Volver al portafolio",
         eyebrow: "Demos técnicas interactivas",
+        title: "Laboratorio de demos del portafolio",
         note: "Estas demos funcionan solo en el navegador y usan datos sintéticos de prueba. No se conectan a los servicios de los proyectos ni representan comportamiento de producción.",
         cuyi: "CuyiElite · recuperación documental",
         rappi: "Rappi-Stream · flujo de eventos",
@@ -96,7 +102,7 @@ export default function DemoLab() {
       </header>
       <section className="demo-shell" aria-labelledby="demo-title">
         <p className="demo-eyebrow">{text.eyebrow}</p>
-        <h1 id="demo-title">Portfolio demo lab</h1>
+        <h1 id="demo-title">{text.title}</h1>
         <p className="demo-disclaimer">{text.note}</p>
         <div className="demo-tabs" role="tablist" aria-label={text.eyebrow}>
           <button type="button" role="tab" aria-selected={demo === "cuyielite"} onClick={() => setDemo("cuyielite")}>
