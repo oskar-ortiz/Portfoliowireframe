@@ -39,21 +39,21 @@ def main() -> None:
     draw.text((margin + 42, 158), "OSKAR ORTIZ", fill=TEXT, font=find_font(76, bold=True))
     draw.text(
         (margin + 46, 270),
-        "Backend · Cloud AWS · DevOps",
+        "AI Engineer | Software Engineer",
         fill=ACCENT,
-        font=find_font(38, bold=True),
+        font=find_font(50, bold=True),
     )
     draw.text(
         (margin + 46, 388),
-        "Java · Spring Boot · FastAPI · AWS · Docker · Terraform",
+        "LLMs · RAG · AI Evaluation",
         fill=MUTED,
-        font=find_font(25),
+        font=find_font(32),
     )
     draw.text(
         (margin + 46, 430),
-        "Prometheus · Grafana",
+        "Python · FastAPI · PostgreSQL · AWS",
         fill=MUTED,
-        font=find_font(25),
+        font=find_font(32),
     )
 
     image.save(OUTPUT, format="PNG", optimize=True)

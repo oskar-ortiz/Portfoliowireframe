@@ -12,61 +12,71 @@ import {
   DEFAULT_FORM_VALUES,
   experience,
   LOCALE_STORAGE_KEY,
-  navigationIds,
   projects,
   validateForm,
 } from "./portfolio-content";
 import type { FieldErrors, Locale } from "./portfolio-content";
 import {
-  Award,
-  Briefcase,
-  Calendar,
+  ArrowDown,
+  ArrowUpRight,
+  FileText,
   Download,
-  ExternalLink,
   Github,
   Linkedin,
-  Mail,
   MapPin,
-  Sparkles,
+  Mail,
+  GraduationCap,
+  BrainCircuit,
+  BookOpen,
+  Database,
+  Workflow,
+  Network,
+  ChartColumn,
+  Search,
+  ClipboardCheck,
+  Cloud,
+  Layers,
+  Server,
+  MessageSquare,
 } from "lucide-react";
 import {
   FaAws,
-  FaGitAlt,
   FaJava,
   FaPython,
   FaReact,
+  FaGitAlt,
+  FaLinux,
 } from "react-icons/fa";
-import { SiNextdotjs } from "react-icons/si";
-
-const technologies = [
-  "RAG", "LLMs", "pgvector", "Random Forest", "Prompt Engineering", "Ollama", "Java", "Spring Boot", "Python", "FastAPI", "Amazon Web Services (AWS)", "Docker", "PostgreSQL", "REST APIs", "Microservices", "MySQL", "Git", "Linux", "ETL", "Apache Spark", "Pandas", "Power BI", "CI/CD", "GitHub Actions", "NGINX", "Amazon EC2", "AWS Lambda", "Amazon RDS", "Amazon VPC", "Amazon CloudWatch", "React", "Next.js", "Ionic", "JPA/Hibernate", "Maven", "SQL",
-].map((name, index) => ({
-  name,
-  icon:
-    name === "Java" ? FaJava
-      : name === "Python" ? FaPython
-        : name === "Amazon Web Services (AWS)" ? FaAws
-          : name === "Git" ? FaGitAlt
-            : name === "React" || name === "Ionic" ? FaReact
-              : name === "Next.js" ? SiNextdotjs
-                : index < 6 ? Sparkles : Award,
-  toneClass: "skill-tone-default",
-}));
-
-const skillGroups = [
-  { key: "ai", title: { es: "IA aplicada", en: "Applied AI" }, names: ["RAG", "LLMs", "pgvector", "Random Forest", "Prompt Engineering", "Ollama"] },
-  { key: "backend", title: { es: "Backend y full stack", en: "Backend & full stack" }, names: ["Java", "Spring Boot", "Python", "FastAPI", "REST APIs", "Microservices", "React", "Next.js", "Ionic", "JPA/Hibernate", "Maven"] },
-  { key: "cloud", title: { es: "Cloud y DevOps", en: "Cloud & DevOps" }, names: ["Amazon Web Services (AWS)", "Docker", "CI/CD", "GitHub Actions", "NGINX", "Amazon EC2", "AWS Lambda", "Amazon RDS", "Amazon VPC", "Amazon CloudWatch"] },
-  { key: "data", title: { es: "Datos y herramientas", en: "Data & tooling" }, names: ["PostgreSQL", "MySQL", "ETL", "Apache Spark", "Pandas", "Power BI", "Git", "Linux", "SQL"] },
-];
-
+import {
+  SiApachekafka,
+  SiGooglecloud,
+  SiCisco,
+  SiOllama,
+  SiScikitlearn,
+  SiSpringboot,
+  SiFastapi,
+  SiTerraform,
+  SiPandas,
+  SiIonic,
+  SiCapacitor,
+  SiElectron,
+  SiApachespark,
+  SiPostgresql,
+  SiDocker,
+  SiGithubactions,
+  SiNextdotjs,
+  SiMysql,
+  SiSqlite,
+  SiNginx,
+  SiApachemaven,
+} from "react-icons/si";
 export function Portfolio() {
   const [locale, setLocale] = useState<Locale>("es");
   const [formValues, setFormValues] = useState(DEFAULT_FORM_VALUES);
   const [fieldErrors, setFieldErrors] = useState<FieldErrors>({});
-  const [submitState, setSubmitState] = useState<"idle" | "submitting" | "success" | "error">(
-    "idle",
-  );
+  const [submitState, setSubmitState] = useState<
+    "idle" | "submitting" | "success" | "error"
+  >("idle");
   const [submitMessage, setSubmitMessage] = useState("");
   const [, startLocaleTransition] = useTransition();
   const currentCopy = copy[locale];
@@ -84,18 +94,92 @@ export function Portfolio() {
     window.localStorage.setItem(LOCALE_STORAGE_KEY, locale);
   }, [locale]);
 
-  const navigationItems = navigationIds.map((id) => ({
-    id,
-    label: currentCopy.navigation[id],
-  }));
-
+  const es = locale === "es";
+  const groups: [string, [string, React.ElementType][]][] = [
+    [
+      es ? "IA aplicada" : "Applied AI",
+      [
+        ["RAG", BookOpen],
+        ["LLMs", BrainCircuit],
+        ["Embeddings", Network],
+        ["pgvector", Search],
+        ["Ollama", SiOllama],
+        ["RAG evals", ClipboardCheck],
+        ["Prompt engineering", MessageSquare],
+      ],
+    ],
+    [
+      es ? "Modelos y datos" : "ML & data",
+      [
+        ["Random Forest", Workflow],
+        ["scikit-learn", SiScikitlearn],
+        ["PySpark", SiApachespark],
+        ["Pandas", SiPandas],
+        ["ETL", Layers],
+        ["Power BI", ChartColumn],
+      ],
+    ],
+    [
+      "Backend",
+      [
+        ["Python", FaPython],
+        ["FastAPI", SiFastapi],
+        ["Java", FaJava],
+        ["Spring Boot", SiSpringboot],
+        ["REST APIs", Server],
+        ["JPA/Hibernate", Database],
+        ["Maven", SiApachemaven],
+        ["Kafka", SiApachekafka],
+        [es ? "Microservicios" : "Microservices", Network],
+      ],
+    ],
+    [
+      "Full stack",
+      [
+        ["React", FaReact],
+        ["Next.js", SiNextdotjs],
+        ["Ionic", SiIonic],
+        ["Capacitor", SiCapacitor],
+        ["Electron", SiElectron],
+      ],
+    ],
+    [
+      "Cloud & DevOps",
+      [
+        ["AWS", FaAws],
+        ["Terraform", SiTerraform],
+        ["Docker", SiDocker],
+        ["GitHub Actions", SiGithubactions],
+        ["CI/CD", Workflow],
+        ["Git", FaGitAlt],
+        ["Linux", FaLinux],
+        ["Nginx", SiNginx],
+        ["EC2", Server],
+        ["Lambda", Cloud],
+        ["VPC", Network],
+        ["CloudWatch", ChartColumn],
+      ],
+    ],
+    [
+      es ? "Bases de datos" : "Databases",
+      [
+        ["PostgreSQL", SiPostgresql],
+        ["SQLite", SiSqlite],
+        ["MySQL", SiMysql],
+        ["Amazon RDS", FaAws],
+        ["SQL", Database],
+      ],
+    ],
+  ];
   const handleLocaleToggle = () => {
     startLocaleTransition(() => {
       setLocale((currentLocale) => (currentLocale === "es" ? "en" : "es"));
     });
   };
 
-  const handleInputChange = (event: ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
+  const handleInputChange = (
+    event: ChangeEvent<HTMLInputElement | HTMLTextAreaElement>,
+  ) => {
     const { name } = event.target;
     const rawValue = event.target.value;
     const value =
@@ -176,502 +260,430 @@ export function Portfolio() {
         {currentCopy.skipToContent}
       </a>
 
-      <div className="portfolio-grid-bg" aria-hidden="true"></div>
-
-      <div className="portfolio-overlay" aria-hidden="true">
-        <div className="portfolio-glow-left"></div>
-        <div className="portfolio-glow-right"></div>
-        <div className="portfolio-ambient-panel"></div>
-        <div className="portfolio-ambient-arc"></div>
-        <div className="portfolio-ambient-pulse"></div>
-        <div className="portfolio-glow-core"></div>
-        <div className="portfolio-glow-beam"></div>
-        <div className="portfolio-glow-orbit"></div>
-      </div>
-
-      <div className="portfolio-content">
-        <PortfolioHeader
-          navigationItems={navigationItems}
-          localeToggleLabel={currentCopy.navigation.localeToggle}
-          menuOpenLabel={currentCopy.navigation.menuOpen}
-          menuCloseLabel={currentCopy.navigation.menuClose}
-          onToggleLocale={handleLocaleToggle}
-          themeLightLabel={currentCopy.navigation.themeLight}
-          themeDarkLabel={currentCopy.navigation.themeDark}
-        />
-
-        <main id="main-content">
-          <section id="about" className="hero-section" aria-labelledby="hero-title">
-            <div className="content-shell">
-              <div className="hero-layout">
-                <div className="hero-copy-column">
-                  <div className="status-pill">
-                    <span className="status-indicator">
-                      <span className="status-indicator-ping"></span>
-                      <span className="status-indicator-core"></span>
-                    </span>
-                    <span className="status-label">{currentCopy.hero.status}</span>
-                  </div>
-
-                  <h1 id="hero-title" className="hero-title">
-                    <span className="hero-title-first">Oskar</span>
-                    <span className="hero-title-last">Ortiz</span>
-                  </h1>
-
-                  <p className="hero-role">{currentCopy.hero.role}</p>
-
-                  <div className="hero-location">
-                    <MapPin className="hero-location-icon" aria-hidden="true" />
-                    <span className="hero-location-copy">{currentCopy.hero.location}</span>
-                  </div>
-
-                  <p className="hero-copy hero-copy-lead">{currentCopy.hero.intro}</p>
-
-                  <div className="hero-actions">
-                    <div className="hero-cv-actions" aria-label={currentCopy.hero.primaryActionLabel}>
-                      <a
-                        href="/Oskar_Ortiz_CV_EN.pdf"
-                        download
-                        className="hero-primary-action group"
-                        aria-label={currentCopy.hero.cvEnglish}
-                        title={currentCopy.hero.cvEnglish}
-                      >
-                        <Download className="hero-action-icon" aria-hidden="true" />
-                        {currentCopy.hero.cvEnglish}
-                      </a>
-                      <a
-                        href="/Oskar_Ortiz_CV_ES.pdf"
-                        download
-                        className="hero-primary-action group"
-                        aria-label={currentCopy.hero.cvSpanish}
-                        title={currentCopy.hero.cvSpanish}
-                      >
-                        <Download className="hero-action-icon" aria-hidden="true" />
-                        {currentCopy.hero.cvSpanish}
-                      </a>
-                    </div>
-                    <a href="#projects" className="hero-secondary-action">
-                      {currentCopy.hero.projectsAction}
-                    </a>
-                    <a href="#contact" className="hero-secondary-action">
-                      {currentCopy.hero.contactAction}
-                    </a>
-                  </div>
-                </div>
-
-                <div className="hero-portrait">
-                  <div className="hero-portrait-halo"></div>
-                  <div className="hero-portrait-panel"></div>
-                  <div className="hero-portrait-gridplate"></div>
-                  <div className="hero-portrait-rings"></div>
-                  <div className="hero-portrait-spark hero-portrait-spark-primary"></div>
-                  <div className="hero-portrait-spark hero-portrait-spark-secondary"></div>
-                  <div className="hero-portrait-shell">
-                    <div className="hero-portrait-aura"></div>
-                    <div className="hero-portrait-frame">
-                      <Image
-                        src="/images/oskar-ortiz-profile.png"
-                        alt="Portrait of Oskar Ortiz"
-                        fill
-                        priority
-                        fetchPriority="high"
-                        decoding="async"
-                        sizes="(min-width: 1024px) 400px, 288px"
-                        className="hero-portrait-image"
-                      />
-                    </div>
-                  </div>
-                </div>
-              </div>
+      <PortfolioHeader locale={locale} onToggleLocale={handleLocaleToggle} />
+      <main id="main-content" className="wrap">
+        <section id="home" className="cover">
+          <div>
+            <p className="eyebrow">Pasto, Colombia</p>
+            <h1>Oskar Ortiz</h1>
+            <h2>
+              AI Engineer <span>|</span> Software Engineer
+            </h2>
+            <strong>LLMs, RAG &amp; AI Evaluation</strong>
+            <p>
+              {es
+                ? "Desarrollo aplicaciones de IA que conectan modelos de lenguaje con datos y documentación técnica. Trabajo con Python, FastAPI, PostgreSQL y AWS, desde el diseño de la arquitectura hasta la evaluación de las respuestas."
+                : "I build AI applications that connect language models to data and technical documents. I work with Python, FastAPI, PostgreSQL and AWS, from system design to evaluating answers."}
+            </p>
+            <div className="links">
+              <a className="btn main" href="#projects">
+                {currentCopy.hero.projectsAction}
+                <ArrowDown />
+              </a>
+              <a className="btn" href="/cv">
+                <FileText />
+                {es ? "Ver CV" : "View CV"}
+              </a>
             </div>
-          </section>
-
-          <section className="section-wrapper" aria-labelledby="about-me-title">
-            <div className="section-container">
-              <div className="section-header">
-                <h2 id="about-me-title" className="section-title">
-                  {currentCopy.sections.about}
-                </h2>
-                <div className="section-divider"></div>
-              </div>
-
-              <div className="section-solo-card">
-                <div className="about-card">
-                  <div className="about-orb-start"></div>
-                  <div className="about-orb-end"></div>
-                  <div className="about-body">
-                    <p className="hero-copy about-copy-lead">{currentCopy.about.lead}</p>
-                    <p className="hero-copy">{currentCopy.about.body}</p>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </section>
-
-          <section id="skills" className="section-wrapper" aria-labelledby="skills-title">
-            <div className="section-container">
-              <div className="section-header">
-                <h2 id="skills-title" className="section-title">
-                  {currentCopy.sections.skills}
-                </h2>
-                <div className="section-divider"></div>
-              </div>
-
-              <div className="skill-groups">
-                {skillGroups.map((group) => <section key={group.key} className="skill-group" aria-labelledby={`skill-group-${group.key}`}>
-                  <h3 id={`skill-group-${group.key}`} className="skill-group-title">{group.title[locale]}</h3>
-                  <div className="skills-grid">
-                {technologies.filter((tech) => group.names.includes(tech.name)).map((tech) => {
-                  const IconComponent = tech.icon;
-
-                  return (
-                    <div key={tech.name} className="skill-card group">
-                      <div className="skill-body">
-                        <div className={`skill-icon-frame ${tech.toneClass}`}>
-                          <IconComponent className="skill-icon-glyph" aria-hidden="true" />
-                        </div>
-                        <h3 className="skill-name">{tech.name}</h3>
-                      </div>
-                    </div>
-                  );
-                })}
-                  </div>
-                </section>)}
-              </div>
-            </div>
-          </section>
-
-          <section id="projects" className="section-wrapper" aria-labelledby="projects-title">
-            <div className="section-container">
-              <div className="section-header">
-                <h2 id="projects-title" className="section-title">
-                  {currentCopy.sections.projects}
-                </h2>
-                <div className="section-divider"></div>
-              </div>
-
-              <div className="projects-grid">
-                {projects.map((project) => (
-                  <div key={project.title.en} className="project-card group">
-                    <div className="project-image-frame">
-                      <Image
-                        src={project.image}
-                        alt={`Preview of ${project.title[locale]}`}
-                        fill
-                        sizes="(min-width: 1280px) 360px, (min-width: 768px) 50vw, 100vw"
-                        loading="lazy"
-                        decoding="async"
-                        className="project-image"
-                      />
-                      <div className="project-overlay"></div>
-                    </div>
-
-                    <div className="project-panel">
-                      <h3 className="project-title">{project.title[locale]}</h3>
-                      <p className="project-copy">{project.description[locale]}</p>
-                      {"evidence" in project && <p className="project-evidence">{project.evidence[locale]}</p>}
-
-                      <div className="project-chips">
-                        {project.tech.map((tech) => (
-                          <span key={tech} className="project-chip">
-                            {tech}
-                          </span>
-                        ))}
-                      </div>
-
-                      <div className="project-actions">
-                        {project.githubUrl && <a
-                          href={project.githubUrl}
-                          target={project.demoUrl.startsWith("http") ? "_blank" : undefined}
-                          rel={project.demoUrl.startsWith("http") ? "noopener noreferrer" : undefined}
-                          className="action-button-secondary project-action"
-                          aria-label={`${currentCopy.projectActions.githubLabel} ${project.title[locale]}`}
-                          title={`${currentCopy.projectActions.githubLabel} ${project.title[locale]}`}
-                        >
-                          <Github className="project-action-icon" aria-hidden="true" />
-                          {currentCopy.projectActions.github}
-                        </a>}
-                        {project.demoUrl && <a
-                          href={project.demoUrl}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="action-button-primary project-action"
-                          aria-label={`${currentCopy.projectActions.demoLabel} ${project.title[locale]}`}
-                          title={`${currentCopy.projectActions.demoLabel} ${project.title[locale]}`}
-                        >
-                          <ExternalLink className="project-action-icon" aria-hidden="true" />
-                          {"demoLabel" in project ? project.demoLabel[locale] : currentCopy.projectActions.demo}
-                        </a>}
-                      </div>
-                    </div>
-                  </div>
-                ))}
-              </div>
-            </div>
-          </section>
-
-          <section id="certifications" className="section-wrapper" aria-labelledby="certifications-title">
-            <div className="section-container">
-              <div className="section-header">
-                <h2 id="certifications-title" className="section-title">
-                  {currentCopy.sections.certifications}
-                </h2>
-                <div className="section-divider"></div>
-              </div>
-              <div className="certifications-grid">
-                {certifications.map((certificate) => (
-                  <article key={certificate.file} className="certificate-card">
-                    <div className="certificate-icon" aria-hidden="true">
-                      {certificate.issuer[locale].includes("AWS") ? <span className="provider-mark provider-mark-aws">aws</span> :
-                        certificate.issuer[locale].includes("Google") ? <span className="provider-mark provider-mark-google">G</span> : <Award />}
-                    </div>
-                    <div className="certificate-body">
-                      <p className="certificate-issuer">{certificate.issuer[locale]}</p>
-                      <h3 className="certificate-title">{certificate.title[locale]}</h3>
-                      <p className="certificate-detail">{certificate.detail[locale]}</p>
-                    </div>
-                    <a className="action-button-secondary certificate-link" href={certificate.file} target="_blank" rel="noopener noreferrer">
-                      <ExternalLink className="project-action-icon" aria-hidden="true" />
-                      {currentCopy.certifications.view}
-                    </a>
-                  </article>
-                ))}
-              </div>
-            </div>
-          </section>
-
-
-          <section id="experience" className="section-wrapper" aria-labelledby="experience-title">
-            <div className="section-container">
-              <div className="section-header">
-                <h2 id="experience-title" className="section-title">
-                  {currentCopy.sections.experience}
-                </h2>
-                <div className="section-divider"></div>
-              </div>
-
-              <div className="experience-list">
-                {experience.map((item, index) => (
-                  <div key={item.year} className="experience-item">
-                    <div className="experience-rail">
-                      <div className="avatar-badge">
-                        <Briefcase className="experience-badge-icon" aria-hidden="true" />
-                      </div>
-                      {index < experience.length - 1 && <div className="timeline-line"></div>}
-                    </div>
-
-                    <div className="experience-panel-wrap">
-                      <div className="experience-panel">
-                        <div className="experience-meta">
-                          <Calendar size={16} aria-hidden="true" />
-                          <span className="experience-year">{item.year}</span>
-                        </div>
-                        <h3 className="experience-title">{item.title[locale]}</h3>
-                        <p className="experience-copy">{item.description[locale]}</p>
-                      </div>
-                    </div>
-                  </div>
-                ))}
-              </div>
-            </div>
-          </section>
-
-          <section id="contact" className="section-wrapper" aria-labelledby="contact-title">
-            <div className="section-container">
-              <div className="section-header">
-                <h2 id="contact-title" className="section-title">
-                  {currentCopy.sections.contact}
-                </h2>
-                <div className="section-divider"></div>
-              </div>
-
-              <div className="contact-grid">
-                <div className="contact-panel">
-                  <form className="contact-form" onSubmit={handleSubmit} noValidate>
-                    <input
-                      type="text"
-                      name="honey"
-                      value={formValues.honey}
-                      onChange={handleInputChange}
-                      className="contact-hidden-field"
-                      tabIndex={-1}
-                      autoComplete="off"
-                      aria-hidden="true"
-                    />
-
-                    <div className="contact-field">
-                      <label className="contact-label" htmlFor="name">
-                        {currentCopy.contact.name}
-                      </label>
-                      <input
-                        id="name"
-                        name="name"
-                        type="text"
-                        value={formValues.name}
-                        onChange={handleInputChange}
-                        className="contact-input"
-                        placeholder={currentCopy.contact.namePlaceholder}
-                        autoComplete="name"
-                        aria-invalid={Boolean(fieldErrors.name)}
-                        aria-describedby={fieldErrors.name ? "name-error" : undefined}
-                      />
-                      <p
-                        id="name-error"
-                        className="contact-field-status"
-                        role={fieldErrors.name ? "alert" : undefined}
-                      >
-                        {fieldErrors.name ?? ""}
-                      </p>
-                    </div>
-
-                    <div className="contact-field">
-                      <label className="contact-label" htmlFor="email">
-                        {currentCopy.contact.email}
-                      </label>
-                      <input
-                        id="email"
-                        name="email"
-                        type="email"
-                        value={formValues.email}
-                        onChange={handleInputChange}
-                        className="contact-input"
-                        placeholder={currentCopy.contact.emailPlaceholder}
-                        autoComplete="email"
-                        aria-invalid={Boolean(fieldErrors.email)}
-                        aria-describedby={fieldErrors.email ? "email-error" : undefined}
-                      />
-                      <p
-                        id="email-error"
-                        className="contact-field-status"
-                        role={fieldErrors.email ? "alert" : undefined}
-                      >
-                        {fieldErrors.email ?? ""}
-                      </p>
-                    </div>
-
-                    <div className="contact-field contact-field-message">
-                      <label className="contact-label" htmlFor="message">
-                        {currentCopy.contact.message}
-                      </label>
-                      <textarea
-                        id="message"
-                        name="message"
-                        value={formValues.message}
-                        onChange={handleInputChange}
-                        className="contact-input contact-textarea"
-                        placeholder={currentCopy.contact.messagePlaceholder}
-                        rows={5}
-                        aria-invalid={Boolean(fieldErrors.message)}
-                        aria-describedby={fieldErrors.message ? "message-error" : undefined}
-                      />
-                      <p
-                        id="message-error"
-                        className="contact-field-status"
-                        role={fieldErrors.message ? "alert" : undefined}
-                      >
-                        {fieldErrors.message ?? ""}
-                      </p>
-                    </div>
-
-                    <button
-                      type="submit"
-                      className="contact-submit"
-                      disabled={submitState === "submitting"}
-                    >
-                      {submitState === "submitting"
-                        ? currentCopy.contact.submitting
-                        : currentCopy.contact.submit}
-                    </button>
-
-                    <p
-                      className={`contact-feedback contact-feedback-${submitState}`}
-                      aria-live="polite"
-                    >
-                      {submitMessage}
-                    </p>
-                  </form>
-                </div>
-
-                <div className="contact-stack">
-                  <div className="contact-card">
-                    <div className="contact-row">
-                      <div className="contact-icon-box">
-                        <Mail className="contact-method-icon" aria-hidden="true" />
-                      </div>
-                      <div className="contact-copy">
-                        <h3 className="contact-title">{currentCopy.contact.emailTitle}</h3>
-                        <a href="mailto:oskarortiz124@gmail.com" className="contact-link">
-                          oskarortiz124@gmail.com
-                        </a>
-                      </div>
-                    </div>
-                  </div>
-
-                  <div className="contact-card">
-                    <div className="contact-row">
-                      <div className="contact-icon-box">
-                        <MapPin className="contact-method-icon" aria-hidden="true" />
-                      </div>
-                      <div className="contact-copy">
-                        <h3 className="contact-title">{currentCopy.contact.locationTitle}</h3>
-                        <p className="contact-text">{currentCopy.hero.location}</p>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </section>
-        </main>
-
-        <footer className="footer-shell">
-          <div className="content-shell">
-            <div className="footer-row">
-              <div className="footer-copy">
-                <h3 className="footer-name">Oskar Julian Ortiz Ortiz</h3>
-                <p className="footer-role">{currentCopy.hero.role}</p>
-              </div>
-
-              <div className="footer-socials">
-                <a
-                  href="https://github.com/oskar-ortiz"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="social-link"
-                  aria-label={currentCopy.footer.githubLabel}
-                  title={currentCopy.footer.githubLabel}
-                >
-                  <Github size={18} aria-hidden="true" />
-                </a>
-                <a
-                  href="https://www.linkedin.com/in/oskar-ortiz-4862233b8/"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="social-link"
-                  aria-label={currentCopy.footer.linkedinLabel}
-                  title={currentCopy.footer.linkedinLabel}
-                >
-                  <Linkedin size={18} aria-hidden="true" />
-                </a>
-                <a
-                  href="mailto:oskarortiz124@gmail.com"
-                  className="social-link"
-                  aria-label={currentCopy.footer.mailLabel}
-                  title={currentCopy.footer.mailLabel}
-                >
-                  <Mail size={18} aria-hidden="true" />
-                </a>
-              </div>
-            </div>
-
-            <div className="footer-legal">
-              <p className="footer-legal-copy">
-                (c) 2026 Oskar Ortiz. {currentCopy.footer.rights}
-              </p>
+            <div className="links">
+              <a href="https://github.com/oskar-ortiz">
+                <Github />
+                GitHub
+              </a>
+              <a href="https://www.linkedin.com/in/oskar-ortiz-4862233b8/">
+                <Linkedin />
+                LinkedIn
+              </a>
+              <a href="#contact">
+                <Mail />
+                {currentCopy.hero.contactAction}
+              </a>
             </div>
           </div>
-        </footer>
-      </div>
+          <div className="portrait">
+            <Image
+              src="/images/oskar-ortiz-profile.png"
+              alt={es ? "Retrato de Oskar Ortiz" : "Oskar Ortiz portrait"}
+              width={400}
+              height={460}
+              sizes="(max-width: 760px) 144px, 380px"
+              priority
+            />
+          </div>
+        </section>
+        <section id="about">
+          <h2>{es ? "Perfil" : "Profile"}</h2>
+          <div className="profile">
+            <p>
+              {es
+                ? "En CuyiElite trabajé con profesionales del Centro Agropecuario Lope del SENA. Diseñé la arquitectura y el backend para registrar datos sin conexión y consultar manuales técnicos con citas. También desarrollo APIs con Java y Spring Boot, interfaces con React e infraestructura en AWS."
+                : "At CuyiElite I worked with professionals from SENA’s Centro Agropecuario Lope. I designed the architecture and backend for offline records and technical manual searches with citations. I also build Java and Spring Boot APIs, React interfaces and AWS infrastructure."}
+            </p>
+            <div>
+              {["ES", "EN"].map((lang) => (
+                <a
+                  className="cv"
+                  key={lang}
+                  download
+                  href={"/Oskar_Ortiz_CV_" + lang + ".pdf"}
+                >
+                  <FileText />
+                  {lang === "ES"
+                    ? currentCopy.hero.cvSpanish
+                    : currentCopy.hero.cvEnglish}{" "}
+                  · PDF
+                  <Download />
+                </a>
+              ))}
+            </div>
+          </div>
+        </section>
+        <section id="projects">
+          <h2>{es ? "Proyectos destacados" : "Featured projects"}</h2>
+          <div className="work">
+            {[
+              projects[0],
+              projects[3],
+              projects[1],
+              projects[2],
+              ...projects.slice(4),
+            ].map((p, i) => (
+              <article key={p.image}>
+                <div className="art">
+                  <Image
+                    src={p.image}
+                    alt={p.title[locale]}
+                    fill
+                    sizes="(max-width: 760px) 100vw, 550px"
+                  />
+                  {(i === 0 || i === 2) && (
+                    <small>{es ? "Diseño conceptual" : "Concept design"}</small>
+                  )}
+                </div>
+                <div className="panel">
+                  <h3>{p.title[locale]}</h3>
+                  <p>{p.description[locale]}</p>
+                  {!i && (
+                    <p>
+                      {es
+                        ? "Por confidencialidad, el código y los datos operativos son privados."
+                        : "The source code and operational data are confidential."}
+                    </p>
+                  )}
+                  <ul>
+                    {p.tech.map((t) => (
+                      <li key={t}>{t}</li>
+                    ))}
+                  </ul>
+                  <div className="links">
+                    {p.demoUrl && (
+                      <a className="btn main" href={p.demoUrl}>
+                        {i === 0
+                          ? es
+                            ? "Explorar caso técnico"
+                            : "Explore case study"
+                          : i === 1
+                            ? es
+                              ? "Explorar red"
+                              : "Explore network"
+                            : es
+                              ? "Probar demo"
+                              : "Try demo"}
+                        <ArrowUpRight />
+                      </a>
+                    )}
+                    {p.githubUrl && (
+                      <a
+                        href={p.githubUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        aria-label={"GitHub · " + p.title[locale]}
+                      >
+                        <Github />
+                        GitHub
+                      </a>
+                    )}
+                  </div>
+                </div>
+              </article>
+            ))}
+          </div>
+        </section>
+        <section id="skills">
+          <h2>{es ? "Tecnologías" : "Technologies"}</h2>
+          {groups.map(([title, items]) => (
+            <div className="stack" key={title}>
+              <h3>{title}</h3>
+              <ul>
+                {items.map(([label, Icon]) => (
+                  <li key={label}>
+                    <Icon aria-hidden />
+                    {label}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
+        </section>
+        <section id="certifications">
+          <h2>{es ? "Credenciales" : "Credentials"}</h2>
+          <div className="creds">
+            {certifications.map((c, i) => {
+              const Icon = [
+                FaAws,
+                FaAws,
+                FaAws,
+                SiGooglecloud,
+                SiGooglecloud,
+                GraduationCap,
+                BrainCircuit,
+                SiCisco,
+              ][i];
+              return (
+                <a
+                  key={c.file}
+                  href={c.file}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  {"badge" in c ? (
+                    <img
+                      alt=""
+                      width="64"
+                      height="64"
+                      className="badge"
+                      loading="lazy"
+                      src={c.badge}
+                      onError={(e) => {
+                        e.currentTarget.hidden = true;
+                        e.currentTarget.nextElementSibling?.removeAttribute(
+                          "hidden",
+                        );
+                      }}
+                    />
+                  ) : null}
+                  <span hidden={"badge" in c}>
+                    <Icon aria-hidden />
+                  </span>
+                  <div>
+                    <small>{c.issuer[locale]}</small>
+                    <h3>{c.title[locale]}</h3>
+                    <p>{c.detail[locale]}</p>
+                    <b>
+                      {i < 5
+                        ? es
+                          ? "Verificar en Credly"
+                          : "Verify on Credly"
+                        : currentCopy.certifications.view}
+                    </b>
+                  </div>
+                  <ArrowUpRight />
+                </a>
+              );
+            })}
+          </div>
+        </section>
+        <section id="experience">
+          <h2>{currentCopy.sections.experience}</h2>
+          {[experience[1], experience[0], experience[2]].map((item, i) => (
+            <article className="history" key={item.year}>
+              <small>
+                {es
+                  ? item.year
+                  : [
+                      "Feb 2026 to present",
+                      "Jul 2025 to Jan 2026",
+                      "Expected late 2027",
+                    ][i]}
+              </small>
+              <div>
+                <h3>{item.title[locale]}</h3>
+                <p>{item.description[locale]}</p>
+              </div>
+            </article>
+          ))}
+        </section>
+        <section
+          id="contact"
+          className="section-wrapper"
+          aria-labelledby="contact-title"
+        >
+          <div className="section-container">
+            <div className="section-header">
+              <h2 id="contact-title" className="section-title">
+                {currentCopy.sections.contact}
+              </h2>
+              <div className="section-divider"></div>
+            </div>
+
+            <div className="contact-grid">
+              <div className="contact-panel">
+                <form
+                  className="contact-form"
+                  onSubmit={handleSubmit}
+                  noValidate
+                >
+                  <input
+                    type="text"
+                    name="honey"
+                    value={formValues.honey}
+                    onChange={handleInputChange}
+                    className="contact-hidden-field"
+                    tabIndex={-1}
+                    autoComplete="off"
+                    aria-hidden="true"
+                  />
+
+                  <div className="contact-field">
+                    <label className="contact-label" htmlFor="name">
+                      {currentCopy.contact.name}
+                    </label>
+                    <input
+                      id="name"
+                      name="name"
+                      type="text"
+                      value={formValues.name}
+                      onChange={handleInputChange}
+                      className="contact-input"
+                      placeholder={currentCopy.contact.namePlaceholder}
+                      autoComplete="name"
+                      aria-invalid={Boolean(fieldErrors.name)}
+                      aria-describedby={
+                        fieldErrors.name ? "name-error" : undefined
+                      }
+                    />
+                    <p
+                      id="name-error"
+                      className="contact-field-status"
+                      role={fieldErrors.name ? "alert" : undefined}
+                    >
+                      {fieldErrors.name ?? ""}
+                    </p>
+                  </div>
+
+                  <div className="contact-field">
+                    <label className="contact-label" htmlFor="email">
+                      {currentCopy.contact.email}
+                    </label>
+                    <input
+                      id="email"
+                      name="email"
+                      type="email"
+                      value={formValues.email}
+                      onChange={handleInputChange}
+                      className="contact-input"
+                      placeholder={currentCopy.contact.emailPlaceholder}
+                      autoComplete="email"
+                      aria-invalid={Boolean(fieldErrors.email)}
+                      aria-describedby={
+                        fieldErrors.email ? "email-error" : undefined
+                      }
+                    />
+                    <p
+                      id="email-error"
+                      className="contact-field-status"
+                      role={fieldErrors.email ? "alert" : undefined}
+                    >
+                      {fieldErrors.email ?? ""}
+                    </p>
+                  </div>
+
+                  <div className="contact-field contact-field-message">
+                    <label className="contact-label" htmlFor="message">
+                      {currentCopy.contact.message}
+                    </label>
+                    <textarea
+                      id="message"
+                      name="message"
+                      value={formValues.message}
+                      onChange={handleInputChange}
+                      className="contact-input contact-textarea"
+                      placeholder={currentCopy.contact.messagePlaceholder}
+                      rows={5}
+                      aria-invalid={Boolean(fieldErrors.message)}
+                      aria-describedby={
+                        fieldErrors.message ? "message-error" : undefined
+                      }
+                    />
+                    <p
+                      id="message-error"
+                      className="contact-field-status"
+                      role={fieldErrors.message ? "alert" : undefined}
+                    >
+                      {fieldErrors.message ?? ""}
+                    </p>
+                  </div>
+
+                  <button
+                    type="submit"
+                    className="contact-submit"
+                    disabled={submitState === "submitting"}
+                  >
+                    {submitState === "submitting"
+                      ? currentCopy.contact.submitting
+                      : currentCopy.contact.submit}
+                  </button>
+
+                  <p
+                    className={`contact-feedback contact-feedback-${submitState}`}
+                    aria-live="polite"
+                  >
+                    {submitMessage}
+                  </p>
+                </form>
+              </div>
+
+              <div className="contact-stack">
+                <div className="contact-card">
+                  <div className="contact-row">
+                    <div className="contact-icon-box">
+                      <Mail
+                        className="contact-method-icon"
+                        aria-hidden="true"
+                      />
+                    </div>
+                    <div className="contact-copy">
+                      <h3 className="contact-title">
+                        {currentCopy.contact.emailTitle}
+                      </h3>
+                      <a
+                        href="mailto:oskarortiz124@gmail.com"
+                        className="contact-link"
+                      >
+                        oskarortiz124@gmail.com
+                      </a>
+                    </div>
+                  </div>
+                </div>
+
+                <div className="contact-card">
+                  <div className="contact-row">
+                    <div className="contact-icon-box">
+                      <MapPin
+                        className="contact-method-icon"
+                        aria-hidden="true"
+                      />
+                    </div>
+                    <div className="contact-copy">
+                      <h3 className="contact-title">
+                        {currentCopy.contact.locationTitle}
+                      </h3>
+                      <p className="contact-text">
+                        {currentCopy.hero.location}
+                      </p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <footer className="wrap">
+        © 2026 Oskar Ortiz{" "}
+        <a href="#home">{es ? "Volver arriba" : "Back to top"} ↑</a>
+      </footer>
     </div>
   );
 }
